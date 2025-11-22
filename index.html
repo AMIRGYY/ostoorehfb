@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <title>اسطوره ها - زندگینامه فوتبالیست های مشهور</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script><!-- Element SDK -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .pitch-overlay {
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.06) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,0.06) 1px,
+          transparent 1px
+        );
+      background-size: 60px 60px, 60px 60px;
+    }
+    .ball-bounce {
+      animation: ball-bounce 3s ease-in-out infinite;
+    }
+    @keyframes ball-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .focus-visible-outline:focus-visible {
+      outline: 3px solid rgba(252, 211, 77, 0.9);
+      outline-offset: 2px;
+    }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+    }
+    .slide-in {
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fbbf24;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .tab-active {
+      background: #eab308;
+      color: #043927;
+    }
+    .vote-pulse {
+      animation: votePulse 0.3s ease-out;
+    }
+    @keyframes votePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      animation: slideDown 0.3s ease-out;
+    }
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full antialiased">
+  <div class="min-h-full flex flex-col bg-[#043927] text-white">
+   <div class="pitch-overlay absolute inset-0 opacity-30 pointer-events-none"></div>
+   <header class="relative z-10">
+    <nav class="w-full">
+     <div class="max-w-6xl mx-auto px-4 pt-6 pb-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+       <div class="ball-bounce cursor-pointer" id="secret-trigger" title="کلیک کنید">
+        <svg width="40" height="40" viewbox="0 0 64 64" aria-hidden="true"><defs>
+          <lineargradient id="ballGrad" x1="0" y1="0" x2="1" y2="1">
+           <stop offset="0%" stop-color="#fefcbf" />
+           <stop offset="100%" stop-color="#faf089" />
+          </lineargradient>
+         </defs> <circle cx="32" cy="32" r="28" fill="url(#ballGrad)" /> <path d="M32 12L23 20l3 11 9 0 3-11z" fill="#1a202c" /> <path d="M32 12l9 8 5 10-5 9-9-5z" fill="#2d3748" opacity="0.9" /> <path d="M32 12l-9 8-5 10 5 9 9-5z" fill="#2d3748" opacity="0.9" /> <path d="M23 42l9 5 9-5-2 10-7 4-7-4z" fill="#1a202c" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="site-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight">اسطوره ها</h1>
+        <p id="site-subtitle" class="text-sm sm:text-base text-emerald-100/80 mt-1">زندگینامه و آمار گل فوتبالیست های مشهور جهان</p>
+       </div>
+      </div>
+      <form id="search-form" class="w-full max-w-md" aria-label="جستجوی بازیکن"><label for="player-search" class="sr-only">نام بازیکن را جستجو کنید</label>
+       <div class="relative"><input id="player-search" name="player-search" type="text" placeholder="جستجو بین اسطوره ها..." class="w-full rounded-full bg-emerald-900/60 border border-emerald-300/40 px-4 py-2.5 pr-10 text-sm sm:text-base placeholder-emerald-100/70 text-white focus-visible-outline focus:bg-emerald-900/80 focus:border-yellow-300 transition-colors" autocomplete="off">
+        <div class="absolute right-3 top-1/2 -translate-y-1/2 text-yellow-300">
+         <svg width="18" height="18" viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.57-4.23 6.5 6.5 0 1 0-6.5 6.5 6.471 6.471 0 0 0 4.23-1.57l.27.28v.79L20 20.49 21.49 19 15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+         </svg>
+        </div>
+       </div>
+      </form>
+     </div>
+    </nav>
+   </header>
+   <main class="relative z-10 flex-1">
+    <section aria-labelledby="players-heading" class="max-w-6xl mx-auto px-4 pb-8 pt-2 flex flex-col h-full">
+     <header class="mb-4">
+      <h2 id="players-heading" class="text-lg sm:text-xl font-semibold text-emerald-100">فهرست اسطوره ها</h2>
+      <p class="text-sm text-emerald-100/80 mt-1">از نوار جستجو برای پیدا کردن بازیکن مورد نظر خود استفاده کنید.</p>
+     </header>
+     <section aria-label="آمار کلی" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+      <div class="bg-emerald-900/70 border border-emerald-400/40 rounded-2xl px-4 py-3 flex items-center justify-between">
+       <div>
+        <p class="text-xs text-emerald-100/80">تعداد کل بازیکنان</p>
+        <p id="total-players" class="text-xl font-bold mt-1">0</p>
+       </div>
+       <div class="text-yellow-300">
+        <svg width="26" height="26" viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 2 7l10 5 10-5zm0 9.75L4 8.21V17l8 4.79L20 17V8.21z" />
+        </svg>
+       </div>
+      </div>
+      <div class="bg-emerald-900/70 border border-emerald-400/40 rounded-2xl px-4 py-3 flex items-center justify-between">
+       <div>
+        <p class="text-xs text-emerald-100/80">میانگین سن</p>
+        <p id="average-age" class="text-xl font-bold mt-1">-</p>
+       </div>
+       <div class="text-yellow-300">
+        <svg width="26" height="26" viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 1 0 8 8 8.009 8.009 0 0 0-8-8Zm.75 8.25H8.5v-1.5h3.25V7h1.5Z" />
+        </svg>
+       </div>
+      </div>
+      <div class="bg-emerald-900/70 border border-emerald-400/40 rounded-2xl px-4 py-3 flex items-center justify-between">
+       <div>
+        <p class="text-xs text-emerald-100/80">جمع گل‌های ثبت شده</p>
+        <p id="total-goals" class="text-xl font-bold mt-1">-</p>
+       </div>
+       <div class="text-yellow-300">
+        <svg width="26" height="26" viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7v3.586L3.293 16.293 4.707 17.707 6 16.414V18a1 1 0 0 0 1 1h3v-2H8v-2h8v2h-2v2h3a1 1 0 0 0 1-1v-1.586l1.293 1.293 1.414-1.414L19 12.586V9a7 7 0 0 0-7-7Zm0 2a5 5 0 0 1 5 5v2H7V9a5 5 0 0 1 5-5Z" />
+        </svg>
+       </div>
+      </div>
+     </section>
+     <section class="flex-1 flex flex-col overflow-hidden">
+      <div id="players-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto pb-4" role="list" aria-label="فهرست بازیکنان">
+      </div>
+      <p id="no-results" class="hidden mt-4 text-center text-sm text-yellow-100 bg-emerald-900/80 border border-yellow-300/50 rounded-xl px-4 py-3">هیچ بازیکنی با این نام پیدا نشد. لطفاً نام بازیکن دیگری را امتحان کنید.</p>
+     </section>
+    </section>
+   </main>
+   <footer class="relative z-10 border-t border-emerald-500/40 bg-emerald-950/70 mt-4">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
+     <p class="text-xs sm:text-sm text-emerald-100/80">طراحی و ساخت: <span id="creator-name" class="font-semibold">امیرمحمد یزدان پناه</span></p>
+     <p id="footer-text" class="text-xs text-emerald-100/60">وبسایت زندگینامه اسطوره های فوتبال جهان</p>
+    </div>
+   </footer>
+  </div><!-- مودال پنل مدیریت -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+   <div class="bg-emerald-900 border-2 border-yellow-400 rounded-3xl w-full max-w-4xl max-h-[90%] overflow-hidden flex flex-col slide-in shadow-2xl">
+    <header class="bg-emerald-950 px-6 py-4 flex items-center justify-between border-b border-yellow-400/50">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center">
+       <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="#043927" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" /> <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" />
+       </svg>
+      </div>
+      <div>
+       <h2 class="text-xl font-bold text-yellow-300">پنل مدیریت اسطوره‌ها</h2>
+       <p class="text-xs text-emerald-100/80">اضافه، ویرایش و حذف بازیکنان</p>
+      </div>
+     </div><button id="close-admin" class="w-10 h-10 rounded-full bg-red-600 hover:bg-red-700 flex items-center justify-center transition-colors focus-visible-outline" aria-label="بستن پنل">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" />
+      </svg></button>
+    </header><!-- تب‌ها -->
+    <div class="bg-emerald-950/50 px-6 py-3 flex gap-2 border-b border-emerald-400/30"><button id="tab-add" class="tab-active px-4 py-2 rounded-lg font-semibold text-sm transition-colors focus-visible-outline"> افزودن بازیکن </button> <button id="tab-manage" class="px-4 py-2 rounded-lg font-semibold text-sm bg-emerald-800/50 hover:bg-emerald-800 text-white transition-colors focus-visible-outline"> مدیریت بازیکنان </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6"><!-- تب افزودن بازیکن -->
+     <div id="add-player-tab"><!-- دکمه افزودن بازیکنان نمونه -->
+      <div class="mb-6 p-4 bg-yellow-500/20 border border-yellow-400/50 rounded-xl">
+       <div class="flex items-start gap-3">
+        <div class="text-yellow-300 shrink-0 mt-0.5">
+         <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="font-bold text-yellow-200 mb-1">شروع سریع با بازیکنان نمونه</h3>
+         <p class="text-xs text-emerald-100/80 mb-3">برای شروع سریع، می‌تونی 6 بازیکن افسانه‌ای رو با یک کلیک اضافه کنی!</p><button id="add-samples-btn" class="bg-yellow-500 hover:bg-yellow-600 text-emerald-950 font-bold px-4 py-2 rounded-lg text-sm transition-colors focus-visible-outline flex items-center gap-2"> <span>افزودن 6 بازیکن افسانه‌ای</span> </button>
+        </div>
+       </div>
+      </div>
+      <form id="player-form" class="space-y-4">
+       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div><label for="player-name" class="block text-sm font-semibold text-yellow-200 mb-1">نام فارسی *</label> <input id="player-name" name="player-name" type="text" required class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline" placeholder="مثال: لیونل مسی">
+        </div>
+        <div><label for="player-latin" class="block text-sm font-semibold text-yellow-200 mb-1">نام لاتین *</label> <input id="player-latin" name="player-latin" type="text" required class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline" placeholder="Lionel Messi">
+        </div>
+       </div>
+       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div><label for="player-age" class="block text-sm font-semibold text-yellow-200 mb-1">سن *</label> <input id="player-age" name="player-age" type="number" required min="15" max="99" class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline" placeholder="37">
+        </div>
+        <div><label for="player-position" class="block text-sm font-semibold text-yellow-200 mb-1">پست *</label> <input id="player-position" name="player-position" type="text" required class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline" placeholder="مهاجم">
+        </div>
+        <div><label for="player-nationality" class="block text-sm font-semibold text-yellow-200 mb-1">ملیت *</label> <input id="player-nationality" name="player-nationality" type="text" required class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline" placeholder="آرژانتین">
+        </div>
+       </div>
+       <div><label for="player-goals" class="block text-sm font-semibold text-yellow-200 mb-1">مجموع گل‌ها *</label> <input id="player-goals" name="player-goals" type="number" required min="0" class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline" placeholder="800">
+       </div>
+       <div><label for="player-clubs" class="block text-sm font-semibold text-yellow-200 mb-1">تیم‌ها و گل‌ها *</label> <textarea id="player-clubs" name="player-clubs" required rows="3" class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline resize-none" placeholder="بارسلونا: 672، پاری سن ژرمن: 32، اینتر میامی: 25"></textarea>
+        <p class="text-xs text-emerald-100/70 mt-1">فرمت: نام تیم: تعداد گل، نام تیم: تعداد گل</p>
+       </div>
+       <div><label for="player-bio" class="block text-sm font-semibold text-yellow-200 mb-1">زندگینامه *</label> <textarea id="player-bio" name="player-bio" required rows="4" class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-3 py-2 text-sm text-white focus-visible-outline resize-none" placeholder="توضیحات کوتاه درباره بازیکن..."></textarea>
+       </div>
+       <div class="flex gap-3 pt-2"><button type="submit" id="submit-btn" class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-emerald-950 font-bold py-3 rounded-xl transition-colors focus-visible-outline"> <span id="submit-text">افزودن بازیکن</span> </button> <button type="button" id="cancel-edit-btn" class="hidden px-6 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 rounded-xl transition-colors focus-visible-outline"> لغو </button>
+       </div>
+      </form>
+     </div><!-- تب مدیریت بازیکنان -->
+     <div id="manage-players-tab" class="hidden">
+      <div class="mb-4"><input id="manage-search" type="text" placeholder="جستجو در لیست مدیریت..." class="w-full rounded-lg bg-emerald-950 border border-emerald-400/40 px-4 py-2 text-sm text-white focus-visible-outline">
+      </div>
+      <div id="manage-list" class="space-y-2"><!-- لیست بازیکنان برای مدیریت -->
+      </div>
+      <p id="no-players-msg" class="hidden text-center text-sm text-emerald-100/70 py-8">هنوز هیچ بازیکنی اضافه نشده است.</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- مودال حذف -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+   <div class="bg-red-900 border-2 border-red-400 rounded-3xl w-full max-w-md p-6 slide-in shadow-2xl">
+    <div class="text-center">
+     <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+      <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+      </svg>
+     </div>
+     <h3 class="text-xl font-bold text-white mb-2">حذف بازیکن</h3>
+     <p class="text-red-100 text-sm mb-6">آیا مطمئن هستید که می‌خواهید این بازیکن را حذف کنید؟ این عمل قابل بازگشت نیست.</p>
+     <div class="flex gap-3"><button id="confirm-delete-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition-colors focus-visible-outline"> بله، حذف شود </button> <button id="cancel-delete-btn" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 rounded-xl transition-colors focus-visible-outline"> انصراف </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // LocalStorage Manager
+    const StorageManager = {
+      STORAGE_KEY: 'football_legends_players',
+      
+      getPlayers() {
+        try {
+          const data = localStorage.getItem(this.STORAGE_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          console.error('Error reading from localStorage:', e);
+          return [];
+        }
+      },
+      
+      savePlayers(players) {
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(players));
+          return true;
+        } catch (e) {
+          console.error('Error saving to localStorage:', e);
+          return false;
+        }
+      },
+      
+      addPlayer(player) {
+        const players = this.getPlayers();
+        const newPlayer = {
+          ...player,
+          id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+          votes: 0
+        };
+        players.push(newPlayer);
+        this.savePlayers(players);
+        return newPlayer;
+      },
+      
+      updatePlayer(updatedPlayer) {
+        const players = this.getPlayers();
+        const index = players.findIndex(p => p.id === updatedPlayer.id);
+        if (index !== -1) {
+          players[index] = updatedPlayer;
+          this.savePlayers(players);
+          return true;
+        }
+        return false;
+      },
+      
+      deletePlayer(playerId) {
+        const players = this.getPlayers();
+        const filtered = players.filter(p => p.id !== playerId);
+        this.savePlayers(filtered);
+        return true;
+      }
+    };
+
+    let allPlayers = [];
+    let currentSearchQuery = "";
+    let manageSearchQuery = "";
+    let editingPlayer = null;
+    let deletingPlayer = null;
+    let clickCount = 0;
+    let clickTimer = null;
+
+    const playersListEl = document.getElementById("players-list");
+    const totalPlayersEl = document.getElementById("total-players");
+    const averageAgeEl = document.getElementById("average-age");
+    const totalGoalsEl = document.getElementById("total-goals");
+    const searchInput = document.getElementById("player-search");
+    const searchForm = document.getElementById("search-form");
+    const noResultsEl = document.getElementById("no-results");
+    const adminModal = document.getElementById("admin-modal");
+    const deleteModal = document.getElementById("delete-modal");
+    const secretTrigger = document.getElementById("secret-trigger");
+    const closeAdminBtn = document.getElementById("close-admin");
+    const playerForm = document.getElementById("player-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const submitText = document.getElementById("submit-text");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+    const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
+    const tabAdd = document.getElementById("tab-add");
+    const tabManage = document.getElementById("tab-manage");
+    const addPlayerTab = document.getElementById("add-player-tab");
+    const managePlayersTab = document.getElementById("manage-players-tab");
+    const manageList = document.getElementById("manage-list");
+    const manageSearch = document.getElementById("manage-search");
+    const noPlayersMsg = document.getElementById("no-players-msg");
+    const addSamplesBtn = document.getElementById("add-samples-btn");
+
+    // بازیکنان نمونه
+    const samplePlayers = [
+      {
+        name: "لیونل مسی",
+        latinName: "Lionel Messi",
+        age: 37,
+        position: "مهاجم",
+        nationality: "آرژانتین",
+        totalGoals: 838,
+        clubs: "بارسلونا: 672، پاری سن ژرمن: 32، اینتر میامی: 25، تیم ملی آرژانتین: 109",
+        biography: "لیونل مسی، برنده 8 توپ طلا، یکی از بزرگترین بازیکنان تاریخ فوتبال است. او با بارسلونا 4 لیگ قهرمانان اروپا و با آرژانتین جام جهانی 2022 را فتح کرد."
+      },
+      {
+        name: "کریستیانو رونالدو",
+        latinName: "Cristiano Ronaldo",
+        age: 39,
+        position: "مهاجم",
+        nationality: "پرتغال",
+        totalGoals: 895,
+        clubs: "منچستریونایتد: 145، رئال مادرید: 450، یوونتوس: 101، النصر: 68، تیم ملی پرتغال: 131",
+        biography: "کریستیانو رونالدو، برنده 5 توپ طلا و بهترین گلزن تاریخ فوتبال. او با رئال مادرید 5 بار لیگ قهرمانان اروپا را فتح کرد و رکوردهای بی‌شماری ثبت کرده است."
+      },
+      {
+        name: "پله",
+        latinName: "Pelé",
+        age: 82,
+        position: "مهاجم",
+        nationality: "برزیل",
+        totalGoals: 1283,
+        clubs: "سانتوس: 1091، نیویورک کازموس: 64، تیم ملی برزیل: 77",
+        biography: "پله، تنها بازیکنی که 3 بار جام جهانی را فتح کرده است. او یکی از کامل‌ترین و افسانه‌ای‌ترین بازیکنان تاریخ فوتبال محسوب می‌شود."
+      },
+      {
+        name: "دیه‌گو مارادونا",
+        latinName: "Diego Maradona",
+        age: 60,
+        position: "هافبک تهاجمی",
+        nationality: "آرژانتین",
+        totalGoals: 346,
+        clubs: "بوکاجونیورز: 116، بارسلونا: 38، ناپولی: 115، تیم ملی آرژانتین: 34",
+        biography: "دیه‌گو مارادونا، قهرمان جام جهانی 1986 و یکی از جادوگران میادین فوتبال. گل دست خدا و گل قرن او در جام جهانی 86 همچنان در خاطره‌ها ماندگار است."
+      },
+      {
+        name: "یوهان کرایف",
+        latinName: "Johan Cruyff",
+        age: 68,
+        position: "مهاجم",
+        nationality: "هلند",
+        totalGoals: 403,
+        clubs: "آژاکس: 290، بارسلونا: 60، تیم ملی هلند: 33",
+        biography: "یوهان کرایف، پدر فوتبال تهاجمی و فوتبال توتال. او 3 بار برنده توپ طلا شد و انقلابی در سبک بازی فوتبال ایجاد کرد."
+      },
+      {
+        name: "زین الدین زیدان",
+        latinName: "Zinedine Zidane",
+        age: 52,
+        position: "هافبک",
+        nationality: "فرانسه",
+        totalGoals: 159,
+        clubs: "یوونتوس: 31، رئال مادرید: 49، تیم ملی فرانسه: 31",
+        biography: "زین الدین زیدان، قهرمان جام جهانی 1998 و یورو 2000. او با تکنیک بی‌نظیر و کنترل توپ استثنایی، یکی از باهوش‌ترین بازیکنان تاریخ فوتبال بود."
+      }
+    ];
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast px-6 py-3 rounded-xl shadow-2xl text-white font-semibold ${
+        type === 'success' ? 'bg-green-600' : type === 'error' ? 'bg-red-600' : 'bg-yellow-600'
+      }`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(-20px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    // کلید مخفی: 3 بار کلیک روی توپ
+    secretTrigger.addEventListener("click", function() {
+      clickCount++;
+      clearTimeout(clickTimer);
+      
+      if (clickCount === 3) {
+        adminModal.classList.remove("hidden");
+        clickCount = 0;
+        switchTab('add');
+      } else {
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+        }, 1000);
+      }
+    });
+
+    closeAdminBtn.addEventListener("click", function() {
+      adminModal.classList.add("hidden");
+      resetForm();
+    });
+
+    cancelEditBtn.addEventListener("click", function() {
+      resetForm();
+    });
+
+    cancelDeleteBtn.addEventListener("click", function() {
+      deleteModal.classList.add("hidden");
+      deletingPlayer = null;
+    });
+
+    // افزودن بازیکنان نمونه
+    addSamplesBtn.addEventListener("click", function() {
+      samplePlayers.forEach(player => {
+        StorageManager.addPlayer(player);
+      });
+      
+      loadPlayers();
+      showToast('✓ 6 بازیکن افسانه‌ای اضافه شدند!', 'success');
+    });
+
+    // تعویض تب‌ها
+    tabAdd.addEventListener("click", () => switchTab('add'));
+    tabManage.addEventListener("click", () => switchTab('manage'));
+
+    function switchTab(tab) {
+      if (tab === 'add') {
+        tabAdd.classList.add('tab-active');
+        tabAdd.classList.remove('bg-emerald-800/50', 'hover:bg-emerald-800', 'text-white');
+        tabManage.classList.remove('tab-active');
+        tabManage.classList.add('bg-emerald-800/50', 'hover:bg-emerald-800', 'text-white');
+        addPlayerTab.classList.remove('hidden');
+        managePlayersTab.classList.add('hidden');
+      } else {
+        tabManage.classList.add('tab-active');
+        tabManage.classList.remove('bg-emerald-800/50', 'hover:bg-emerald-800', 'text-white');
+        tabAdd.classList.remove('tab-active');
+        tabAdd.classList.add('bg-emerald-800/50', 'hover:bg-emerald-800', 'text-white');
+        managePlayersTab.classList.remove('hidden');
+        addPlayerTab.classList.add('hidden');
+        renderManageList();
+      }
+    }
+
+    function resetForm() {
+      playerForm.reset();
+      editingPlayer = null;
+      submitText.textContent = "افزودن بازیکن";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    function createPlayerIcon() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 64 64");
+      svg.setAttribute("aria-hidden", "true");
+      svg.classList.add("w-14", "h-14");
+
+      const defs = document.createElementNS(svgNS, "defs");
+      const grad = document.createElementNS(svgNS, "linearGradient");
+      grad.setAttribute("id", "avatarGrad" + Math.random());
+      grad.setAttribute("x1", "0");
+      grad.setAttribute("y1", "0");
+      grad.setAttribute("x2", "1");
+      grad.setAttribute("y2", "1");
+
+      const stop1 = document.createElementNS(svgNS, "stop");
+      stop1.setAttribute("offset", "0%");
+      stop1.setAttribute("stop-color", "#34d399");
+      const stop2 = document.createElementNS(svgNS, "stop");
+      stop2.setAttribute("offset", "100%");
+      stop2.setAttribute("stop-color", "#16a34a");
+
+      grad.appendChild(stop1);
+      grad.appendChild(stop2);
+      defs.appendChild(grad);
+
+      const circleBg = document.createElementNS(svgNS, "circle");
+      circleBg.setAttribute("cx", "32");
+      circleBg.setAttribute("cy", "32");
+      circleBg.setAttribute("r", "30");
+      circleBg.setAttribute("fill", "url(#" + grad.id + ")");
+
+      const head = document.createElementNS(svgNS, "circle");
+      head.setAttribute("cx", "32");
+      head.setAttribute("cy", "22");
+      head.setAttribute("r", "10");
+      head.setAttribute("fill", "#fefcbf");
+
+      const body = document.createElementNS(svgNS, "path");
+      body.setAttribute("d", "M16 48c2-10 8-14 16-14s14 4 16 14v6H16z");
+      body.setAttribute("fill", "#022c22");
+
+      const ball = document.createElementNS(svgNS, "circle");
+      ball.setAttribute("cx", "20");
+      ball.setAttribute("cy", "46");
+      ball.setAttribute("r", "6");
+      ball.setAttribute("fill", "#fefce8");
+
+      const ballPatch = document.createElementNS(svgNS, "path");
+      ballPatch.setAttribute("d", "M20 41l-3 2 1 3 3 1 2-3z");
+      ballPatch.setAttribute("fill", "#1f2933");
+
+      svg.appendChild(defs);
+      svg.appendChild(circleBg);
+      svg.appendChild(head);
+      svg.appendChild(body);
+      svg.appendChild(ball);
+      svg.appendChild(ballPatch);
+
+      return svg;
+    }
+
+    function parseClubs(clubsString) {
+      const clubs = [];
+      const parts = clubsString.split(",");
+      parts.forEach(part => {
+        const match = part.trim().match(/^(.+?):\s*(\d+)$/);
+        if (match) {
+          clubs.push({ name: match[1].trim(), goals: parseInt(match[2]) });
+        }
+      });
+      return clubs;
+    }
+
+    function renderStats(players) {
+      const count = players.length;
+      totalPlayersEl.textContent = count.toString();
+
+      if (count === 0) {
+        averageAgeEl.textContent = "-";
+        totalGoalsEl.textContent = "-";
+        return;
+      }
+
+      const totalAge = players.reduce((sum, p) => sum + (p.age || 0), 0);
+      const avgAge = (totalAge / count).toFixed(1);
+      averageAgeEl.textContent = avgAge;
+
+      const goals = players.reduce((sum, p) => sum + (p.totalGoals || 0), 0);
+      totalGoalsEl.textContent = goals.toLocaleString("fa-IR");
+    }
+
+    function hasVoted(playerId) {
+      const voted = localStorage.getItem('voted_' + playerId);
+      return voted === 'true';
+    }
+
+    function markAsVoted(playerId) {
+      localStorage.setItem('voted_' + playerId, 'true');
+    }
+
+    function handleVote(player) {
+      if (hasVoted(player.id)) {
+        showToast('شما قبلاً به این بازیکن رأی داده‌اید!', 'warning');
+        return;
+      }
+
+      const updatedPlayer = {
+        ...player,
+        votes: (player.votes || 0) + 1
+      };
+
+      if (StorageManager.updatePlayer(updatedPlayer)) {
+        markAsVoted(player.id);
+        loadPlayers();
+        showToast('✓ رأی شما ثبت شد!', 'success');
+      }
+    }
+
+    function createPlayerCard(player) {
+      const card = document.createElement("article");
+      card.setAttribute("role", "listitem");
+      card.className = "bg-emerald-900/80 border border-emerald-400/40 rounded-2xl p-4 flex flex-col gap-3 shadow-lg shadow-emerald-900/60";
+      card.dataset.playerId = player.id;
+
+      const header = document.createElement("div");
+      header.className = "flex items-start gap-3";
+
+      const avatarWrapper = document.createElement("div");
+      avatarWrapper.className = "shrink-0 rounded-full bg-emerald-800/80 flex items-center justify-center";
+      avatarWrapper.appendChild(createPlayerIcon());
+
+      const titleWrapper = document.createElement("div");
+      titleWrapper.className = "flex-1 min-w-0";
+
+      const nameEl = document.createElement("h3");
+      nameEl.className = "text-base sm:text-lg font-bold text-yellow-200 truncate";
+      nameEl.textContent = player.name;
+
+      const latinEl = document.createElement("p");
+      latinEl.className = "text-xs text-emerald-100/80 mt-0.5 truncate";
+      latinEl.textContent = player.latinName;
+
+      const metaEl = document.createElement("p");
+      metaEl.className = "text-xs sm:text-[13px] text-emerald-100/80 mt-1 flex flex-wrap gap-x-2 gap-y-0.5";
+      metaEl.textContent = `${player.nationality} • ${player.position} • سن: ${player.age}`;
+
+      titleWrapper.appendChild(nameEl);
+      titleWrapper.appendChild(latinEl);
+      titleWrapper.appendChild(metaEl);
+
+      header.appendChild(avatarWrapper);
+      header.appendChild(titleWrapper);
+
+      const bioEl = document.createElement("p");
+      bioEl.className = "text-xs sm:text-sm text-emerald-50/90 leading-relaxed mt-1";
+      bioEl.textContent = player.biography;
+
+      const statsWrapper = document.createElement("div");
+      statsWrapper.className = "mt-2 pt-2 border-t border-emerald-400/30 flex flex-col gap-1.5";
+
+      const totalGoalsEl = document.createElement("p");
+      totalGoalsEl.className = "text-xs sm:text-sm text-yellow-200 font-semibold flex items-center justify-between";
+      totalGoalsEl.innerHTML = `
+        <span>مجموع گل‌های رسمی</span>
+        <span>${player.totalGoals.toLocaleString("fa-IR")} گل</span>
+      `;
+
+      const clubsList = document.createElement("ul");
+      clubsList.className = "mt-1 space-y-0.5 text-[11px] sm:text-xs text-emerald-100/90";
+
+      const clubs = parseClubs(player.clubs);
+      clubs.forEach((club) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between";
+        const clubName = document.createElement("span");
+        clubName.textContent = club.name;
+        const clubGoals = document.createElement("span");
+        clubGoals.textContent = `${club.goals.toLocaleString("fa-IR")} گل`;
+        li.appendChild(clubName);
+        li.appendChild(clubGoals);
+        clubsList.appendChild(li);
+      });
+
+      statsWrapper.appendChild(totalGoalsEl);
+      statsWrapper.appendChild(clubsList);
+
+      // بخش نظرسنجی
+      const voteWrapper = document.createElement("div");
+      voteWrapper.className = "mt-2 pt-2 border-t border-emerald-400/30 flex items-center justify-between";
+
+      const voteInfo = document.createElement("div");
+      voteInfo.className = "flex items-center gap-2";
+
+      const starIcon = document.createElement("span");
+      starIcon.className = "text-yellow-300";
+      starIcon.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      `;
+
+      const voteCount = document.createElement("span");
+      voteCount.className = "text-sm font-semibold text-yellow-200";
+      voteCount.textContent = `${(player.votes || 0).toLocaleString("fa-IR")} رأی`;
+
+      voteInfo.appendChild(starIcon);
+      voteInfo.appendChild(voteCount);
+
+      const voteBtn = document.createElement("button");
+      voteBtn.className = "vote-btn px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-emerald-950 text-xs font-bold rounded-lg transition-all focus-visible-outline flex items-center gap-1";
+      
+      if (hasVoted(player.id)) {
+        voteBtn.disabled = true;
+        voteBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        voteBtn.innerHTML = '<span class="text-xs">✓ رأی داده شد</span>';
+      } else {
+        voteBtn.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>رأی بده</span>
+        `;
+      }
+      
+      voteBtn.addEventListener("click", () => handleVote(player));
+
+      voteWrapper.appendChild(voteInfo);
+      voteWrapper.appendChild(voteBtn);
+
+      card.appendChild(header);
+      card.appendChild(bioEl);
+      card.appendChild(statsWrapper);
+      card.appendChild(voteWrapper);
+
+      return card;
+    }
+
+    function renderPlayers(players) {
+      playersListEl.innerHTML = "";
+      players.forEach((player) => {
+        const card = createPlayerCard(player);
+        playersListEl.appendChild(card);
+      });
+      renderStats(players);
+    }
+
+    function filterPlayers(query) {
+      const normalized = query.trim().toLowerCase();
+      if (!normalized) {
+        noResultsEl.classList.add("hidden");
+        return allPlayers;
+      }
+
+      const filtered = allPlayers.filter((player) => {
+        const nameFa = (player.name || "").toLowerCase();
+        const nameEn = (player.latinName || "").toLowerCase();
+        return nameFa.includes(normalized) || nameEn.includes(normalized);
+      });
+
+      if (filtered.length === 0) {
+        noResultsEl.classList.remove("hidden");
+      } else {
+        noResultsEl.classList.add("hidden");
+      }
+
+      return filtered;
+    }
+
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+    });
+
+    searchInput.addEventListener("input", function () {
+      currentSearchQuery = searchInput.value;
+      const filtered = filterPlayers(currentSearchQuery);
+      renderPlayers(filtered);
+    });
+
+    manageSearch.addEventListener("input", function() {
+      manageSearchQuery = manageSearch.value;
+      renderManageList();
+    });
+
+    function renderManageList() {
+      const normalized = manageSearchQuery.trim().toLowerCase();
+      let filtered = allPlayers;
+      
+      if (normalized) {
+        filtered = allPlayers.filter((player) => {
+          const nameFa = (player.name || "").toLowerCase();
+          const nameEn = (player.latinName || "").toLowerCase();
+          return nameFa.includes(normalized) || nameEn.includes(normalized);
+        });
+      }
+
+      manageList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        noPlayersMsg.classList.remove("hidden");
+        return;
+      }
+
+      noPlayersMsg.classList.add("hidden");
+
+      filtered.forEach(player => {
+        const item = document.createElement("div");
+        item.className = "bg-emerald-950/70 border border-emerald-400/40 rounded-xl p-3 flex items-center justify-between gap-3";
+
+        const info = document.createElement("div");
+        info.className = "flex-1 min-w-0";
+
+        const name = document.createElement("p");
+        name.className = "font-semibold text-yellow-200 text-sm truncate";
+        name.textContent = player.name;
+
+        const meta = document.createElement("p");
+        meta.className = "text-xs text-emerald-100/70 mt-0.5";
+        meta.textContent = `${player.latinName} • ${player.totalGoals} گل • ${(player.votes || 0)} رأی`;
+
+        info.appendChild(name);
+        info.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "flex gap-2 shrink-0";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors focus-visible-outline";
+        editBtn.textContent = "ویرایش";
+        editBtn.addEventListener("click", () => handleEdit(player));
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-colors focus-visible-outline";
+        deleteBtn.textContent = "حذف";
+        deleteBtn.addEventListener("click", () => handleDelete(player));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
+        item.appendChild(info);
+        item.appendChild(actions);
+
+        manageList.appendChild(item);
+      });
+    }
+
+    function handleEdit(player) {
+      editingPlayer = player;
+      document.getElementById("player-name").value = player.name;
+      document.getElementById("player-latin").value = player.latinName;
+      document.getElementById("player-age").value = player.age;
+      document.getElementById("player-position").value = player.position;
+      document.getElementById("player-nationality").value = player.nationality;
+      document.getElementById("player-goals").value = player.totalGoals;
+      document.getElementById("player-clubs").value = player.clubs;
+      document.getElementById("player-bio").value = player.biography;
+      
+      submitText.textContent = "ذخیره تغییرات";
+      cancelEditBtn.classList.remove("hidden");
+      switchTab('add');
+    }
+
+    function handleDelete(player) {
+      deletingPlayer = player;
+      deleteModal.classList.remove("hidden");
+    }
+
+    confirmDeleteBtn.addEventListener("click", function() {
+      if (!deletingPlayer) return;
+
+      if (StorageManager.deletePlayer(deletingPlayer.id)) {
+        deleteModal.classList.add("hidden");
+        deletingPlayer = null;
+        loadPlayers();
+        renderManageList();
+        showToast('✓ بازیکن حذف شد', 'success');
+      }
+    });
+
+    playerForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const playerData = {
+        name: document.getElementById("player-name").value.trim(),
+        latinName: document.getElementById("player-latin").value.trim(),
+        age: parseInt(document.getElementById("player-age").value),
+        position: document.getElementById("player-position").value.trim(),
+        nationality: document.getElementById("player-nationality").value.trim(),
+        totalGoals: parseInt(document.getElementById("player-goals").value),
+        clubs: document.getElementById("player-clubs").value.trim(),
+        biography: document.getElementById("player-bio").value.trim()
+      };
+
+      if (editingPlayer) {
+        const updatedPlayer = {
+          ...playerData,
+          id: editingPlayer.id,
+          votes: editingPlayer.votes || 0
+        };
+        
+        if (StorageManager.updatePlayer(updatedPlayer)) {
+          resetForm();
+          loadPlayers();
+          showToast('✓ تغییرات ذخیره شد!', 'success');
+        }
+      } else {
+        StorageManager.addPlayer(playerData);
+        resetForm();
+        loadPlayers();
+        showToast('✓ بازیکن اضافه شد!', 'success');
+      }
+    });
+
+    function loadPlayers() {
+      allPlayers = StorageManager.getPlayers();
+      const filtered = filterPlayers(currentSearchQuery);
+      renderPlayers(filtered);
+    }
+
+    // بارگذاری اولیه
+    loadPlayers();
+
+    // Element SDK
+    (function initElementSdk() {
+      if (!window.elementSdk) return;
+
+      const defaultConfig = {
+        background_color: "#043927",
+        surface_color: "#064e3b",
+        text_color: "#fefce8",
+        primary_action_color: "#eab308",
+        secondary_action_color: "#34d399",
+        font_family: "Vazirmatn",
+        font_size: 14,
+        header_title: "اسطوره ها",
+        header_subtitle: "زندگینامه و آمار گل فوتبالیست های مشهور جهان",
+        footer_text: "وبسایت زندگینامه اسطوره های فوتبال جهان",
+        creator_name: "امیرمحمد یزدان پناه"
+      };
+
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const cfg = Object.assign({}, defaultConfig, config || {});
+          const root = document.body;
+
+          const baseFontStack = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          root.style.fontFamily = cfg.font_family + ", " + baseFontStack;
+
+          const baseSize = Number(cfg.font_size) || defaultConfig.font_size;
+          document.documentElement.style.fontSize = baseSize + "px";
+
+          root.style.backgroundColor = cfg.background_color;
+
+          const headerTitle = document.getElementById("site-title");
+          const headerSubtitle = document.getElementById("site-subtitle");
+          const footerText = document.getElementById("footer-text");
+          const creatorName = document.getElementById("creator-name");
+
+          if (headerTitle) headerTitle.textContent = cfg.header_title;
+          if (headerSubtitle) headerSubtitle.textContent = cfg.header_subtitle;
+          if (footerText) footerText.textContent = cfg.footer_text;
+          if (creatorName) creatorName.textContent = cfg.creator_name;
+        },
+        mapToCapabilities: (config) => {
+          const cfg = Object.assign({}, defaultConfig, config || {});
+          return {
+            recolorables: [
+              {
+                get: () => cfg.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => cfg.surface_color,
+                set: (value) => {
+                  config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => cfg.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => cfg.primary_action_color,
+                set: (value) => {
+                  config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              },
+              {
+                get: () => cfg.secondary_action_color,
+                set: (value) => {
+                  config.secondary_action_color = value;
+                  window.elementSdk.setConfig({ secondary_action_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => cfg.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => cfg.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const cfg = Object.assign({}, defaultConfig, config || {});
+          return new Map([
+            ["header_title", cfg.header_title],
+            ["header_subtitle", cfg.header_subtitle],
+            ["footer_text", cfg.footer_text],
+            ["creator_name", cfg.creator_name]
+          ]);
+        }
+      });
+    })();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a2a451ee6eb5c38',t:'MTc2MzgzMzgzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
